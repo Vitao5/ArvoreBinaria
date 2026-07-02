@@ -22,7 +22,7 @@ public class Main {
                     inserir();
                     break;
                 case 2:
-                    inserir();
+                    remover();
                     break;
                 case 3:
                     buscar();
@@ -32,6 +32,7 @@ public class Main {
                     break;
                 case 5:
                     arvore.exibirArvore();
+                    break;
                 case 6:
                     propriedades();
                     break;
@@ -56,7 +57,7 @@ public class Main {
 
         for (String p : linha.trim().split("\\s+")) {
             try {
-                arvore.inserir(Integer.parseInt(p));
+                arvore.raiz = arvore.inserir(arvore.raiz, Integer.parseInt(p));
             } catch (NumberFormatException e) {
                 System.out.println("   '" + p + "' ignorado.");
             }
@@ -69,9 +70,11 @@ public class Main {
         arvore.exibirArvore();
         System.out.print("Valor para remover: ");
         while (!scanner.hasNextInt()) { scanner.next(); }
-        arvore.remover(scanner.nextInt());
+        arvore.raiz = arvore.remover(arvore.raiz, scanner.nextInt());
         arvore.exibirArvore();
-        arvore.emOrdem();
+        System.out.print("   Em-Ordem:   ");
+        arvore.emOrdem(arvore.raiz);
+        System.out.println();
     }
 
     static void buscar() {
@@ -79,14 +82,20 @@ public class Main {
         System.out.print("Valor para buscar: ");
         while (!scanner.hasNextInt()) { scanner.next(); }
         int v = scanner.nextInt();
-        System.out.println(arvore.buscar(v) ? "   ENCONTRADO!" : "   NAO encontrado.");
+        System.out.println(arvore.buscar(arvore.raiz, v) ? "   ENCONTRADO!" : "   NAO encontrado.");
     }
 
     static void percursos() {
         if (arvore.raiz == null) { System.out.println("Arvore vazia!"); return; }
-        arvore.preOrdem();
-        arvore.emOrdem();
-        arvore.posOrdem();
+        System.out.print("   Pre-Ordem:  ");
+        arvore.preOrdem(arvore.raiz);
+        System.out.println();
+        System.out.print("   Em-Ordem:   ");
+        arvore.emOrdem(arvore.raiz);
+        System.out.println();
+        System.out.print("   Pos-Ordem:  ");
+        arvore.posOrdem(arvore.raiz);
+        System.out.println();
     }
 
     static void propriedades() {
@@ -100,9 +109,11 @@ public class Main {
 
     static void exemplo() {
         for (int v : new int[]{50, 30, 70, 20, 40, 60, 80})
-            arvore.inserir(v);
+            arvore.raiz = arvore.inserir(arvore.raiz, v);
         System.out.println("Exemplo inserido");
         arvore.exibirArvore();
-        arvore.emOrdem();
+        System.out.print("   Em-Ordem:   ");
+        arvore.emOrdem(arvore.raiz);
+        System.out.println();
     }
 }

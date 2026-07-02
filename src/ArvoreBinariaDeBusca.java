@@ -4,17 +4,13 @@ public class ArvoreBinariaDeBusca {
 
     // === INSERÇÃO ===
 
-    public void inserir(int valor) {
-        raiz = inserirRec(raiz, valor);
-    }
-
-    private No inserirRec(No no, int valor) {
+    public No inserir(No no, int valor) {
         if (no == null) return new No(valor);
 
         if (valor < no.valor)
-            no.esquerda = inserirRec(no.esquerda, valor);
+            no.esquerda = inserir(no.esquerda, valor);
         else if (valor > no.valor)
-            no.direita = inserirRec(no.direita, valor);
+            no.direita = inserir(no.direita, valor);
         else
             System.out.println("   [!] Valor " + valor + " duplicado. Ignorado.");
 
@@ -23,32 +19,24 @@ public class ArvoreBinariaDeBusca {
 
     // === BUSCA ===
 
-    public boolean buscar(int valor) {
-        return buscarRec(raiz, valor);
-    }
-
-    private boolean buscarRec(No no, int valor) {
+    public boolean buscar(No no, int valor) {
         if (no == null) return false;
         if (valor == no.valor) return true;
-        return valor < no.valor ? buscarRec(no.esquerda, valor) : buscarRec(no.direita, valor);
+        return valor < no.valor ? buscar(no.esquerda, valor) : buscar(no.direita, valor);
     }
 
     // === REMOÇÃO ===
 
-    public void remover(int valor) {
-        raiz = removerRec(raiz, valor);
-    }
-
-    private No removerRec(No no, int valor) {
+    public No remover(No no, int valor) {
         if (no == null) {
             System.out.println("   [!] Valor " + valor + " nao encontrado.");
             return null;
         }
 
         if (valor < no.valor) {
-            no.esquerda = removerRec(no.esquerda, valor);
+            no.esquerda = remover(no.esquerda, valor);
         } else if (valor > no.valor) {
-            no.direita = removerRec(no.direita, valor);
+            no.direita = remover(no.direita, valor);
         } else {
             // Caso 1: folha
             if (no.esquerda == null && no.direita == null) {
@@ -68,49 +56,31 @@ public class ArvoreBinariaDeBusca {
             int sucessor = encontrarMinimo(no.direita);
             System.out.println("   [Caso 3] Removendo " + valor + " (2 filhos). Sucessor: " + sucessor);
             no.valor = sucessor;
-            no.direita = removerRec(no.direita, sucessor);
+            no.direita = remover(no.direita, sucessor);
         }
         return no;
     }
 
     // === PERCURSOS ===
 
-    public void preOrdem() {
-        System.out.print("   Pre-Ordem:  ");
-        preOrdemRec(raiz);
-        System.out.println();
-    }
-
-    private void preOrdemRec(No no) {
+    public void preOrdem(No no) {
         if (no == null) return;
         System.out.print(no.valor + " ");
-        preOrdemRec(no.esquerda);
-        preOrdemRec(no.direita);
+        preOrdem(no.esquerda);
+        preOrdem(no.direita);
     }
 
-    public void emOrdem() {
-        System.out.print("   Em-Ordem:   ");
-        emOrdemRec(raiz);
-        System.out.println();
-    }
-
-    private void emOrdemRec(No no) {
+    public void emOrdem(No no) {
         if (no == null) return;
-        emOrdemRec(no.esquerda);
+        emOrdem(no.esquerda);
         System.out.print(no.valor + " ");
-        emOrdemRec(no.direita);
+        emOrdem(no.direita);
     }
 
-    public void posOrdem() {
-        System.out.print("   Pos-Ordem:  ");
-        posOrdemRec(raiz);
-        System.out.println();
-    }
-
-    private void posOrdemRec(No no) {
+    public void posOrdem(No no) {
         if (no == null) return;
-        posOrdemRec(no.esquerda);
-        posOrdemRec(no.direita);
+        posOrdem(no.esquerda);
+        posOrdem(no.direita);
         System.out.print(no.valor + " ");
     }
 
@@ -146,15 +116,15 @@ public class ArvoreBinariaDeBusca {
             return;
         }
         System.out.println("\n   Estrutura da Arvore:");
-        exibirRec(raiz, "", true, true);
+        exibir(raiz, "", true, true);
     }
 
-    private void exibirRec(No no, String prefixo, boolean ehUltimo, boolean ehRaiz) {
+    private void exibir(No no, String prefixo, boolean ehUltimo, boolean ehRaiz) {
         if (no == null) return;
 
         if (no.direita != null) {
             String p = prefixo + (ehRaiz || ehUltimo ? "       " : "   │   ");
-            exibirRec(no.direita, p, true, false);
+            exibir(no.direita, p, true, false);
         }
 
         if (ehRaiz)
@@ -164,7 +134,7 @@ public class ArvoreBinariaDeBusca {
 
         if (no.esquerda != null) {
             String p = prefixo + (ehRaiz ? "       " : (ehUltimo ? "   │   " : "       "));
-            exibirRec(no.esquerda, p, false, false);
+            exibir(no.esquerda, p, false, false);
         }
     }
 }
